@@ -2,5 +2,5 @@
   "versionCode": 27,
   "versionName": "2.1.1",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "1. 新增 5 张内置壁纸：风景 / 美女 / 跑车 / 山水 / 舞台\n2. 设置 → 桌面壁纸 → 内置壁纸，选中即生效\n3. 壁纸位图做内存缓存，切换页面不再重复解码"
+  "changelog": "v2.1.1 内置 5 张壁纸（风景/美女/跑车/山水/舞台）"
 }
