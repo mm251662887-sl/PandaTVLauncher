@@ -15,6 +15,8 @@ env:
 
 jobs:
   build:
+    # CI 自己回写 version.json 的提交带 [skip ci]，避免无限循环
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +61,7 @@ jobs:
           CODE=$($AAPT dump badging "$APK" | head -1 | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
           OUT="dist/PandaTVLauncher-${VER}.apk"
           cp "$APK" "$OUT"
+          cp "$APK" dist/PandaTVLauncher-latest.apk
           echo "ver=${VER}" >> $GITHUB_OUTPUT
           echo "code=${CODE}" >> $GITHUB_OUTPUT
           ls $ANDROID_HOME/build-tools/*/apksigner | tail -1 | xargs -I{} {} verify --print-certs "$OUT" | head -3 || true
@@ -76,6 +79,18 @@ jobs:
           files: dist/*.apk
           make_latest: true
           prerelease: false
+
+      - name: 回写 version.json（供应用内自动更新使用）
+        run: |
+          VER="${{ steps.apk.outputs.ver }}"
+          CODE="${{ steps.apk.outputs.code }}"
+          MSG=$(git log -1 --pretty=%s)
+          python3 tools/write_version.py "$VER" "$CODE" "$MSG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git diff --staged --quiet || git commit -m "chore: 同步 version.json 到 v$VER [skip ci]"
+          git push
 
       - name: 清理旧版本（只保留 latest）
         env:

@@ -33,8 +33,9 @@ public final class Config {
     }
     /** 默认应用市场列表（JSON），留空则使用内置示例 */
     public static final String DEFAULT_STORE_URL = "";
-    /** 默认版本更新地址（JSON），留空则不检查 */
-    public static final String DEFAULT_UPDATE_URL = "";
+    /** 默认版本更新地址（JSON）：开源仓库 main 分支，由 GitHub Actions 在每次构建后自动改写 */
+    public static final String DEFAULT_UPDATE_URL =
+            "https://cdn.jsdelivr.net/gh/mm251662887-sl/PandaTVLauncher@main/version.json";
 
     private Config() {
     }

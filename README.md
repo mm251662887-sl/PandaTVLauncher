@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.0.2-orange)
+![Version](https://img.shields.io/badge/version-2.0.3-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.0.2 (versionCode 24)`
+- 当前版本：`2.0.3 (versionCode 25)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -86,6 +86,9 @@ app/src/main/res/layout/      界面布局
 
 ## 一之一、版本更新记录
 
+- **2.0.3 (versionCode 25)**：接入自动更新。
+  - `Config.DEFAULT_UPDATE_URL` 默认指向仓库 `version.json`，设置页可查看/修改，应用内可一键检查更新并下载安装。
+  - CI 每次构建后自动改写 `version.json` 并推到 `main`（带 `[skip ci]` 防循环），APK 同时以固定名 `PandaTVLauncher-latest.apk` 发布，更新链接永远有效。
 - **2.0.2 (versionCode 24)**：正式开源发布。
   - 设置 → 关于 →「项目主页」可直接跳转 GitHub 仓库。
   - README 补充 clone 地址、Star/Issue 入口，仓库镜像可一键构建。
