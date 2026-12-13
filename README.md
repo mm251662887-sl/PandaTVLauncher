@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.0.3-orange)
+![Version](https://img.shields.io/badge/version-2.1.0-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.0.3 (versionCode 25)`
+- 当前版本：`2.1.0 (versionCode 26)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -66,6 +66,7 @@ app/src/main/res/layout/      界面布局
 | --- | --- |
 | 系统级桌面，可设为默认开机启动 | `LauncherActivity` 同时注册 `CATEGORY_LAUNCHER` 与 `CATEGORY_HOME`，带 `stateNotNeeded`、`singleTask`、`clearTaskOnLaunch`；`BootReceiver` 监听 `BOOT_COMPLETED / MY_PACKAGE_REPLACED` 自动拉起 |
 | 缩到桌面不退出 | 直播中按 Home：支持画中画的手机/平板自动进入 16:9 小窗继续播；电视盒子等不支持画中画的设备会暂停但保留频道与进度，回到直播卡片即在原频道续播，不重新下载列表 |
+| 文件互传（手机↔电视） | 桌面「文件互传」入口开启局域网 HTTP 服务，屏幕显示二维码；手机扫码在网页里上传文件到电视、或把电视上的文件下载到手机；收到的 APK 自动提示安装；服务仅在本页打开时对外提供 |
 | 开机直接看电视 | 设置页一键开关：开机 / 升级后跳过桌面直接进直播页，自动续播上次频道（无记录则播第一个台）；返回键补一次桌面再退出，不会掉到系统默认桌面 |
 | 免杀后台 | `KeepAliveService` 前台服务（`specialUse` 类型 + MIN 级常驻通知，Android 14 起也能从开机广播启动）、`onTaskRemoved` 定时自拉、电池优化白名单引导、厂商自启动管理跳转（华为/小米/OPPO/vivo/三星/魅族…） |
 | 多种电视频道直播 | M3U/M3U8 解析；**默认三源合并**（Guovin 国内聚合 + wwb521 央视卫视精编 + iptv-org 兜底），实测合并后 **736 个频道、352 个频道有多条线路，CCTV-6 最多 10 条**；「CCTV1 / CCTV-1 / CCTV-1 高清」自动识别为同一频道，多条线路逐个试；单条线路 8 秒连不上即换下一条；GitHub 被墙自动走 gh-proxy 镜像；支持分类（央视/卫视/地方台/体育/影视/少儿…）、收藏、数字键换台、记忆上次频道、12 小时缓存刷新 |
@@ -86,6 +87,11 @@ app/src/main/res/layout/      界面布局
 
 ## 一之一、版本更新记录
 
+- **2.1.0 (versionCode 26)**：新增局域网「文件互传」。
+  - 桌面新增入口卡片；进入后自建 HTTP 服务（默认 8080，占用自动顺延）并显示二维码与地址。
+  - 手机扫码打开网页即可上传（支持多选、带进度条）、浏览电视已收文件、下载、删除。
+  - 新增 `LanTransferServer`（手写 HTTP/1.1 + multipart 流式解析，零第三方依赖）、`QrCode`（ZXing core 生成二维码）、`TransferActivity`。
+  - 服务仅在本页可见时开启，退出即关闭端口。
 - **2.0.3 (versionCode 25)**：接入自动更新。
   - `Config.DEFAULT_UPDATE_URL` 默认指向仓库 `version.json`，设置页可查看/修改，应用内可一键检查更新并下载安装。
   - CI 每次构建后自动改写 `version.json` 并推到 `main`（带 `[skip ci]` 防循环），APK 同时以固定名 `PandaTVLauncher-latest.apk` 发布，更新链接永远有效。

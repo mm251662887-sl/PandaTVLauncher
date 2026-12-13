@@ -109,6 +109,7 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
         View tileHistory = findViewById(R.id.tile_history);
         View tileSettings = findViewById(R.id.tile_settings);
         View tileSource = findViewById(R.id.tile_source);
+        View tileTransfer = findViewById(R.id.tile_transfer);
         View btnAll = findViewById(R.id.btn_all_apps);
 
         UiUtil.focusScale(tileLive);
@@ -117,8 +118,15 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
         UiUtil.focusScale(tileHistory);
         UiUtil.focusScale(tileSettings);
         UiUtil.focusScale(tileSource);
+        UiUtil.focusScale(tileTransfer);
         UiUtil.focusScale(btnAll);
 
+        tileTransfer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(LauncherActivity.this, TransferActivity.class));
+            }
+        });
         tileLive.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -218,7 +226,7 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
     private void applyIconAlpha() {
         int alpha = Math.round(Config.iconAlpha() * 255f / 100f);
         int[] ids = {R.id.tile_live, R.id.tile_media, R.id.tile_store,
-                R.id.tile_history, R.id.tile_source, R.id.tile_settings};
+                R.id.tile_history, R.id.tile_source, R.id.tile_settings, R.id.tile_transfer};
         for (int id : ids) {
             applyCardAlpha(findViewById(id), alpha);
         }
