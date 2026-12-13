@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 平板 / 电视横屏：保持原有留白与尺寸 -->
+    <dimen name="screen_pad_h">44dp</dimen>
+    <dimen name="screen_pad_top">26dp</dimen>
+    <dimen name="screen_pad_bottom">20dp</dimen>
+    <dimen name="header_logo">44dp</dimen>
+    <dimen name="header_title_size">22sp</dimen>
+    <dimen name="header_sub_size">12sp</dimen>
+    <dimen name="clock_size">26sp</dimen>
+    <dimen name="clock_gap">18dp</dimen>
+    <dimen name="section_gap">22dp</dimen>
+    <dimen name="tile_h">82dp</dimen>
+    <dimen name="tile_gap">8dp</dimen>
+    <dimen name="tile_icon">24dp</dimen>
+    <dimen name="tile_icon_gap">7dp</dimen>
+    <dimen name="tile_text">12sp</dimen>
+    <dimen name="app_item_h">106dp</dimen>
+    <dimen name="app_item_margin">6dp</dimen>
+    <dimen name="app_icon">44dp</dimen>
+    <dimen name="app_label">11sp</dimen>
+    <dimen name="app_label_gap">6dp</dimen>
+    <dimen name="page_pad_h">48dp</dimen>
+    <dimen name="page_pad_top">26dp</dimen>
+    <dimen name="page_pad_bottom">18dp</dimen>
+    <dimen name="page_title_size">24sp</dimen>
+    <dimen name="chip_pad_h">14dp</dimen>
+    <dimen name="chip_text_size">12sp</dimen>
+</resources>

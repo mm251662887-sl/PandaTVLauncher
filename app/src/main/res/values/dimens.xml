@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手机竖屏：边距收紧，避免大面积黑边、卡片被压成竖条 -->
+    <dimen name="screen_pad_h">18dp</dimen>
+    <dimen name="screen_pad_top">14dp</dimen>
+    <dimen name="screen_pad_bottom">12dp</dimen>
+    <dimen name="header_logo">34dp</dimen>
+    <dimen name="header_title_size">19sp</dimen>
+    <dimen name="header_sub_size">11sp</dimen>
+    <dimen name="clock_size">20sp</dimen>
+    <dimen name="clock_gap">12dp</dimen>
+    <dimen name="section_gap">14dp</dimen>
+    <dimen name="tile_h">76dp</dimen>
+    <dimen name="tile_gap">6dp</dimen>
+    <dimen name="tile_icon">22dp</dimen>
+    <dimen name="tile_icon_gap">6dp</dimen>
+    <dimen name="tile_text">11sp</dimen>
+    <dimen name="app_item_h">90dp</dimen>
+    <dimen name="app_item_margin">4dp</dimen>
+    <dimen name="app_icon">36dp</dimen>
+    <dimen name="app_label">11sp</dimen>
+    <dimen name="app_label_gap">5dp</dimen>
+    <dimen name="page_pad_h">18dp</dimen>
+    <dimen name="page_pad_top">14dp</dimen>
+    <dimen name="page_pad_bottom">12dp</dimen>
+    <dimen name="page_title_size">20sp</dimen>
+    <dimen name="chip_pad_h">11dp</dimen>
+    <dimen name="chip_text_size">11sp</dimen>
+</resources>

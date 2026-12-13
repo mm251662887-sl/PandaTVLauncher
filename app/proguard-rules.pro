@@ -1,0 +1,2 @@
+-keep class com.pandadesk.tvlauncher.** { *; }
+-dontwarn org.checkerframework.**

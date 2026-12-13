@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#FF080B10</color>
+    <color name="bg_deep2">#FF0E141C</color>
+    <color name="card">#FF151E29</color>
+    <color name="card_focus">#FF233348</color>
+    <color name="accent">#FFE23E57</color>
+    <color name="accent_soft">#33E23E57</color>
+    <color name="gold">#FFF2C14E</color>
+    <color name="text_primary">#FFF3F5F8</color>
+    <color name="text_secondary">#FF9AA7B8</color>
+    <color name="divider">#22FFFFFF</color>
+    <color name="ic_bg">#FF12181F</color>
+</resources>
