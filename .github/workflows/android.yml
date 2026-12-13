@@ -1,10 +1,17 @@
 name: Android CI
 
+# 每次推送到 main 自动：编译 → 覆盖到最新发布版 → 删掉旧版本
 on:
   push:
     branches: [ main ]
     tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  KS_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
 
 jobs:
   build:
@@ -21,19 +28,63 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Build Release APK
+      - name: 解码签名私钥（配置了 Secret 才执行）
+        if: env.KS_B64 != ''
+        run: |
+          mkdir -p keystore
+          printf '%s' "$KS_B64" | base64 -d > keystore/pandatv.jks
+          cat > keystore/signing.properties <<EOF
+          storePassword=${{ secrets.STORE_PASS }}
+          keyPassword=${{ secrets.KEY_PASS }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          EOF
+
+      - name: 编译 Release APK
         run: |
           chmod +x gradlew || true
-          if [ -f gradlew ]; then ./gradlew assembleRelease --stacktrace; else gradle assembleRelease --stacktrace; fi
+          ./gradlew assembleRelease --stacktrace
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: PandaTVLauncher-apk
-          path: app/build/outputs/apk/release/*.apk
+      - name: 重命名并校验
+        id: apk
+        run: |
+          mkdir -p dist
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          APK=app/build/outputs/apk/release/app-release.apk
+          VER=$($AAPT dump badging "$APK" | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+          CODE=$($AAPT dump badging "$APK" | head -1 | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
+          OUT="dist/PandaTVLauncher-${VER}.apk"
+          cp "$APK" "$OUT"
+          echo "ver=${VER}" >> $GITHUB_OUTPUT
+          echo "code=${CODE}" >> $GITHUB_OUTPUT
+          ls $ANDROID_HOME/build-tools/*/apksigner | tail -1 | xargs -I{} {} verify --print-certs "$OUT" | head -3 || true
 
-      - name: Publish Release (tag only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: 发布到 latest Release（覆盖）
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/release/*.apk
+          tag_name: latest
+          name: 熊猫TV桌面 v${{ steps.apk.outputs.ver }} · 最新构建
+          body: |
+            **v${{ steps.apk.outputs.ver }}（versionCode ${{ steps.apk.outputs.code }}）** · GitHub Actions 自动构建
+            提交：`${{ github.sha }}`
+            变更：见 [提交记录](https://github.com/${{ github.repository }}/commits/main)
+            安装：下载下方 APK，可直接覆盖旧版本升级（签名一致）。
+          files: dist/*.apk
+          make_latest: true
+          prerelease: false
+
+      - name: 清理旧版本（只保留 latest）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release list --limit 100 --json tagName -q '.[].tagName' \
+            | grep -v '^latest$' \
+            | while read -r t; do
+                echo "删除旧发布版：$t"
+                gh release delete "$t" -y --cleanup-tag || true
+              done
+          git ls-remote --tags origin | awk '{print $2}' | sed 's#refs/tags/##' \
+            | grep -v '^latest$' | grep -v '\^{}' \
+            | while read -r tag; do
+                git push origin ":refs/tags/$tag" >/dev/null 2>&1 || true
+              done
