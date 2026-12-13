@@ -2,5 +2,5 @@
   "versionCode": 26,
   "versionName": "2.1.0",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "v2.1.0 新增局域网文件互传（二维码网页版）"
+  "changelog": "ci: 每次发布前清掉 latest 里的旧安装包，只留当前版本 + 固定名"
 }
