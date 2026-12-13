@@ -7,6 +7,7 @@
     <dimen name="header_logo">44dp</dimen>
     <dimen name="header_title_size">22sp</dimen>
     <dimen name="header_sub_size">12sp</dimen>
+    <dimen name="clock_big">42sp</dimen>
     <dimen name="clock_size">26sp</dimen>
     <dimen name="clock_gap">18dp</dimen>
     <dimen name="section_gap">22dp</dimen>

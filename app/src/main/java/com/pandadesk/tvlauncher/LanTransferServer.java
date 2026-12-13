@@ -63,9 +63,21 @@ public final class LanTransferServer {
     private Listener listener;
 
     private LanTransferServer(Context ctx) {
-        this.app = ctx.getApplicationContext();
+        this.app = ctx == null ? null : ctx.getApplicationContext();
         this.dir = defaultDir(app);
         if (!dir.exists()) dir.mkdirs();
+    }
+
+    /** 直接指定接收目录（JVM 下跑集成测试用，不碰 Android API） */
+    LanTransferServer(File dir) {
+        this.app = null;
+        this.dir = dir;
+        if (!dir.exists()) dir.mkdirs();
+    }
+
+    LanTransferServer(File dir, int port) {
+        this(dir);
+        this.port = port;
     }
 
     public static synchronized LanTransferServer get(Context ctx) {
@@ -98,7 +110,7 @@ public final class LanTransferServer {
     /** 启动；端口占用就往后顺延几个 */
     public synchronized int start() {
         if (isRunning()) return port;
-        for (int p = DEFAULT_PORT; p < DEFAULT_PORT + 10; p++) {
+        for (int p = port; p < port + 10; p++) {
             try {
                 server = new ServerSocket(p);
                 server.setReuseAddress(true);
@@ -147,6 +159,34 @@ public final class LanTransferServer {
     public String url() {
         String ip = lanIp();
         return "http://" + (ip == null ? "127.0.0.1" : ip) + ":" + port + "/";
+    }
+
+    /** 所有可用局域网 IPv4，第一个为主地址 */
+    public static java.util.List<String> lanIps() {
+        java.util.List<String> list = new java.util.ArrayList<>();
+        try {
+            java.util.List<NetworkInterface> nis = Collections.list(NetworkInterface.getNetworkInterfaces());
+            for (NetworkInterface ni : nis) {
+                if (!ni.isUp() || ni.isLoopback()) continue;
+                String n = ni.getName() == null ? "" : ni.getName();
+                if (n.startsWith("rmnet") || n.startsWith("ccmni") || n.startsWith("p2p")) continue;
+                for (InetAddress a : Collections.list(ni.getInetAddresses())) {
+                    if (!(a instanceof Inet4Address) || a.isLoopbackAddress()) continue;
+                    String ip = a.getHostAddress();
+                    if (ip != null && !list.contains(ip)) list.add(ip);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // 私有网段排前面，扫码连不上的概率更低
+        final java.util.List<String> priv = new java.util.ArrayList<>();
+        final java.util.List<String> other = new java.util.ArrayList<>();
+        for (String ip : list) {
+            if (ip.startsWith("192.168.") || ip.startsWith("10.") || ip.startsWith("172.")) priv.add(ip);
+            else other.add(ip);
+        }
+        priv.addAll(other);
+        return priv;
     }
 
     /** 取本机局域网 IPv4（优先 192.168 / 10. / 172.16-31 私有段） */
@@ -525,32 +565,44 @@ public final class LanTransferServer {
         }
     }
 
-    /** 流式拷贝，遇到 terminator 停止（terminator 本身不写入） */
-    private static long copyUntil(InputStream in, File dst, byte[] term) throws IOException {
-        FileOutputStream fos = new FileOutputStream(dst);
+    /** 流式拷贝，遇到 terminator 停止（terminator 本身不写入）。按 64KB 块扫描，速度比逐字节快两个数量级 */
+    private static long copyUntil(InputStream raw, File dst, byte[] term) throws IOException {
+        InputStream in = raw instanceof BufferedInputStream
+                ? raw : new BufferedInputStream(raw, 64 * 1024);
+        BufferedOutputStream fos = new BufferedOutputStream(new FileOutputStream(dst), 64 * 1024);
         long written = 0;
+        int matched = 0;
+        byte[] buf = new byte[64 * 1024];
         try {
-            int matched = 0;
-            int b;
-            while ((b = in.read()) != -1) {
-                byte bb = (byte) b;
-                if (bb == term[matched]) {
-                    matched++;
-                    if (matched == term.length) {
-                        fos.flush();
-                        return written;
+            int r;
+            while ((r = in.read(buf, 0, buf.length)) != -1) {
+                int i = 0;
+                while (i < r) {
+                    if (matched == 0) {
+                        // 块内快速跳过：直接找到 terminator 首字节
+                        int j = i;
+                        while (j < r && buf[j] != term[0]) j++;
+                        if (j > i) {
+                            fos.write(buf, i, j - i);
+                            written += j - i;
+                            i = j;
+                        }
+                        if (i >= r) break;
                     }
-                } else {
-                    if (matched > 0) {
-                        fos.write(term, 0, matched);
-                        written += matched;
-                        matched = 0;
-                    }
-                    if (bb == term[0]) {
-                        matched = 1;
+                    if (buf[i] == term[matched]) {
+                        matched++;
+                        i++;
+                        if (matched == term.length) {
+                            fos.flush();
+                            return written;
+                        }
                     } else {
-                        fos.write(b);
-                        written++;
+                        // 失配：已匹配的前缀是普通数据，写回后原地重试
+                        if (matched > 0) {
+                            fos.write(term, 0, matched);
+                            written += matched;
+                            matched = 0;
+                        }
                     }
                 }
             }

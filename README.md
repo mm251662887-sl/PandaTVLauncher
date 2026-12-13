@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.1.1-orange)
+![Version](https://img.shields.io/badge/version-2.2.0-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.1.1 (versionCode 27)`
+- 当前版本：`2.2.0 (versionCode 28)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -87,6 +87,12 @@ app/src/main/res/layout/      界面布局
 ---
 
 ## 一之一、版本更新记录
+
+- **2.2.0 (versionCode 28)**：桌面加天气/农历，互传页改版。
+  - 桌面顶部：问候语、42sp 大时钟、日期 + 农历（`Lunar.java` 内置 2023–2050 农历表，查表零依赖）、当地天气（图标 + 温度 + 今日最高/最低）；网络断开时沿用上次缓存并标注「离线」。
+  - 天气数据用 Open-Meteo 免密钥接口（geocoding + forecast），30 分钟缓存，地理编码结果本地持久化；设置 → 桌面信息 → 天气城市可改，默认“苏州”。
+  - 文件互传页：IP 与端口拆成大字号分别显示（`http://` + IP + `:` + 端口），多网卡时列出备用地址，三步操作提示（连同一 Wi-Fi → 扫码/输地址 → 选文件上传）。
+  - 修复上传慢：`copyUntil` 由逐字节读取+逐字节落盘改为 64KB 块扫描 + 缓冲写，60MB 文件上传从 >120s 降到 1.2s（实测字节级一致）。
 
 - **2.1.1 (versionCode 27)**：内置 5 张壁纸。
   - `res/drawable-nodpi/` 内置 1920×1080 JPEG（共约 1MB），`WallpaperHelper.BUILTIN_NAMES/BUILTIN_RES` 对应。

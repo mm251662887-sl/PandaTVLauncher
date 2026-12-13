@@ -1,6 +1,6 @@
 {
-  "versionCode": 27,
-  "versionName": "2.1.1",
+  "versionCode": 28,
+  "versionName": "2.2.0",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "ci: 清理旧安装包改用 REST 资产 id，确保真正删干净"
+  "changelog": "v2.2.0 桌面显示实时天气、日期与农历；文件互传显性显示 IP 与端口，大文件传输提速百倍"
 }

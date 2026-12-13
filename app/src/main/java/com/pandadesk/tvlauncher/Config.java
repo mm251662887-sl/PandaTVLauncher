@@ -46,7 +46,7 @@ public final class Config {
         }
     }
 
-    private static SharedPreferences p() {
+    static SharedPreferences p() {
         if (sp == null) {
             sp = App.ctx().getSharedPreferences(SP_NAME, Context.MODE_PRIVATE);
         }
@@ -170,6 +170,18 @@ public final class Config {
 
     public static void setWallpaperPath(String path) {
         p().edit().putString("wallpaper_path", path == null ? "" : path).apply();
+    }
+
+    // ---------- 天气 ----------
+    public static final String DEFAULT_WEATHER_CITY = "苏州";
+
+    public static String weatherCity() {
+        String v = p().getString("weather_city", DEFAULT_WEATHER_CITY);
+        return v == null || v.trim().isEmpty() ? DEFAULT_WEATHER_CITY : v.trim();
+    }
+
+    public static void setWeatherCity(String city) {
+        p().edit().putString("weather_city", city == null ? "" : city.trim()).apply();
     }
 
     /** 壁纸暗化程度，保证文字可读；0 表示不暗化 */

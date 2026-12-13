@@ -134,6 +134,29 @@ public class SettingsActivity extends BaseActivity {
                     }
                 });
 
+        // ---------- 桌面信息 ----------
+        addSection("桌面信息");
+        addRow("天气城市", "当前：" + Config.weatherCity() + "（桌面显示当地天气）", "修改",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        inputDialog("天气城市", Config.weatherCity(), "例如：苏州 / 昆山 / 北京",
+                                new ValueSetter() {
+                                    @Override
+                                    public void onValue(String value) {
+                                        if (value == null || value.isEmpty()) {
+                                            toast("城市不能为空");
+                                            return;
+                                        }
+                                        Config.setWeatherCity(value);
+                                        Weather.clearCache(SettingsActivity.this);
+                                        toast("已切换为：" + value);
+                                        recreate();
+                                    }
+                                });
+                    }
+                });
+
         // ---------- 壁纸与屏保 ----------
         addSection("壁纸与屏保");
         addRow("桌面壁纸", "当前：" + WallpaperHelper.typeName(), "选择",

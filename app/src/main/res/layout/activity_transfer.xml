@@ -4,13 +4,13 @@
     android:layout_height="match_parent"
     android:background="@color/bg_deep"
     android:orientation="horizontal"
-    android:padding="24dp">
+    android:padding="20dp">
 
-    <!-- 左：二维码 -->
+    <!-- 左：二维码 + 地址 -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_marginEnd="24dp"
+        android:layout_marginEnd="20dp"
         android:layout_weight="1"
         android:gravity="center_horizontal"
         android:orientation="vertical">
@@ -20,66 +20,127 @@
             android:layout_height="wrap_content"
             android:text="文件互传"
             android:textColor="@color/text_primary"
-            android:textSize="24sp"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tv_step"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="手机连同一个 Wi-Fi，扫码或输入下面地址"
+            android:layout_marginTop="4dp"
+            android:text="① 手机连同一个 Wi-Fi　② 扫码或输地址　③ 选文件上传"
             android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:background="#FFFFFFFF"
-            android:padding="12dp">
+            android:padding="10dp">
 
             <ImageView
                 android:id="@+id/iv_qr"
-                android:layout_width="240dp"
-                android:layout_height="240dp"
+                android:layout_width="196dp"
+                android:layout_height="196dp"
                 android:contentDescription="互传二维码"
                 android:scaleType="fitCenter" />
 
             <TextView
                 android:id="@+id/tv_qr_tip"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="196dp"
+                android:layout_height="196dp"
                 android:gravity="center"
                 android:text="正在启动服务…"
                 android:textColor="#333333"
                 android:textSize="13sp" />
         </FrameLayout>
 
-        <TextView
-            android:id="@+id/tv_url"
-            android:layout_width="wrap_content"
+        <!-- 地址面板：IP 与端口分开做大字 -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="http://0.0.0.0:8080/"
-            android:textColor="@color/accent"
-            android:textIsSelectable="true"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="手机浏览器打开这个地址"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="http://"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tv_ip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="192.168.1.100"
+                    android:textColor="@color/accent"
+                    android:textIsSelectable="true"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=":"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_port"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="8080"
+                    android:textColor="@color/gold"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_alt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text=""
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:visibility="gone" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tv_state"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:gravity="center"
             android:text=""
             android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
             <TextView
@@ -92,7 +153,7 @@
                 android:id="@+id/btn_close"
                 style="@style/CtrlButton"
                 android:layout_width="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="8dp"
                 android:text="关闭服务" />
         </LinearLayout>
     </LinearLayout>
@@ -103,7 +164,7 @@
         android:layout_height="match_parent"
         android:background="@drawable/bg_card"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -118,7 +179,7 @@
                 android:layout_weight="1"
                 android:text="已收到的文件"
                 android:textColor="@color/text_primary"
-                android:textSize="17sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -135,14 +196,15 @@
             android:layout_marginTop="4dp"
             android:text=""
             android:textColor="@color/text_secondary"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
 
         <ScrollView
             android:id="@+id/sv_files"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="10dp"
-            android:layout_weight="1">
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:focusable="true">
 
             <LinearLayout
                 android:id="@+id/ll_files"
@@ -156,10 +218,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:paddingTop="18dp"
-            android:paddingBottom="18dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
             android:text="还没有文件\n手机扫码后在网页里选文件上传，APK 上传后会自动提示安装"
             android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

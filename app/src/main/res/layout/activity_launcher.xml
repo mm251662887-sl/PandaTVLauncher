@@ -29,40 +29,52 @@
         android:paddingEnd="@dimen/screen_pad_h"
         android:paddingBottom="@dimen/screen_pad_bottom">
 
-        <!-- 顶部状态栏 -->
+        <!-- 顶部：问候 + 大时钟 + 日期农历 + 天气 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageView
-                android:layout_width="@dimen/header_logo"
-                android:layout_height="@dimen/header_logo"
-                android:contentDescription="@string/app_name"
-                android:src="@mipmap/ic_launcher" />
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tv_greeting"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/app_name"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/header_title_size"
-                    android:textStyle="bold" />
+                    android:text="晚上好 · 熊猫TV桌面"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/header_sub_size" />
 
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="@string/slogan"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="@dimen/header_sub_size" />
+                    android:baselineAligned="true"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_clock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00:00"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/clock_big"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginBottom="5dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <Space
@@ -70,10 +82,64 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
+            <!-- 天气 -->
+            <LinearLayout
+                android:id="@+id/ll_weather"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="18dp"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_weather"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="天气"
+                        android:src="@drawable/ic_wx_cloud"
+                        android:tint="@color/gold" />
+
+                    <TextView
+                        android:id="@+id/tv_weather_desc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="—"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_weather_temp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text=""
+                        android:textColor="@color/gold"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_weather_range"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text=""
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
             <ImageView
                 android:id="@+id/iv_net"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
                 android:contentDescription="网络"
                 android:src="@drawable/ic_wifi"
                 android:tint="@color/text_secondary" />
@@ -82,28 +148,10 @@
                 android:id="@+id/tv_net"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:text="检测中"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/header_sub_size" />
-
-            <TextView
-                android:id="@+id/tv_date"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tv_clock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/clock_gap"
-                android:text="00:00"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/clock_size"
-                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- 功能入口 -->

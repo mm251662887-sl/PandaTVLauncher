@@ -25,6 +25,12 @@ import java.util.List;
 public class LauncherActivity extends BaseActivity implements AppAdapter.Callback {
 
     private TextView tvClock;
+    private TextView tvGreeting;
+    private TextView tvWeatherDesc;
+    private TextView tvWeatherTemp;
+    private TextView tvWeatherRange;
+    private ImageView ivWeather;
+    private boolean weatherLoading;
     private TextView tvDate;
     private TextView tvNet;
     private TextView tvAppCount;
@@ -85,6 +91,11 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
         setContentView(R.layout.activity_launcher);
 
         tvClock = findViewById(R.id.tv_clock);
+        tvGreeting = findViewById(R.id.tv_greeting);
+        tvWeatherDesc = findViewById(R.id.tv_weather_desc);
+        tvWeatherTemp = findViewById(R.id.tv_weather_temp);
+        tvWeatherRange = findViewById(R.id.tv_weather_range);
+        ivWeather = findViewById(R.id.iv_weather);
         tvDate = findViewById(R.id.tv_date);
         tvNet = findViewById(R.id.tv_net);
         tvAppCount = findViewById(R.id.tv_app_count);
@@ -186,6 +197,7 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
     protected void onResume() {
         super.onResume();
         updateStatus();
+        refreshWeather(false);
         handler.removeCallbacks(tick);
         handler.post(tick);
         loadApps();
@@ -301,9 +313,59 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
     }
 
     private void updateStatus() {
+        java.util.Date now = new java.util.Date();
         tvClock.setText(UiUtil.clock());
-        tvDate.setText(UiUtil.dateText());
+        tvDate.setText(Weather.dateLine(now));
         tvNet.setText(networkText());
+        if (tvGreeting != null) tvGreeting.setText(Weather.greeting(now) + " · 熊猫TV桌面");
+    }
+
+    /** 先显示缓存，过期或没有就后台刷新 */
+    private void refreshWeather(boolean force) {
+        if (weatherLoading) return;
+        Weather.Info cached = Weather.cached(this);
+        bindWeather(cached);
+        if (!force && cached.fresh) return;
+        weatherLoading = true;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final Weather.Info info = Weather.fetch(LauncherActivity.this, Config.weatherCity());
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        weatherLoading = false;
+                        bindWeather(info);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void bindWeather(Weather.Info i) {
+        if (i == null || tvWeatherDesc == null) return;
+        if (!i.valid()) {
+            tvWeatherDesc.setText("天气获取中");
+            tvWeatherTemp.setText("");
+            tvWeatherRange.setText(Config.weatherCity());
+            return;
+        }
+        tvWeatherDesc.setText(i.desc());
+        tvWeatherTemp.setText(i.temp + "°");
+        String range = "最高 " + i.tmax + "° 最低 " + i.tmin + "°";
+        tvWeatherRange.setText(i.fresh
+                ? i.city + " · " + range
+                : i.city + " · " + range + "（离线，缓存于 " + UiUtil.timeText(i.time) + "）");
+        ivWeather.setImageResource(weatherIcon(i.code));
+    }
+
+    /** WMO 代码 -> 图标 */
+    private int weatherIcon(int code) {
+        if (code == 0 || code == 1) return R.drawable.ic_wx_sun;
+        if (code >= 71 && code <= 77 || code == 85 || code == 86) return R.drawable.ic_wx_snow;
+        if (code >= 51 && code <= 67 || code >= 80 && code <= 82 || code >= 95) return R.drawable.ic_wx_rain;
+        if (code == 45 || code == 48) return R.drawable.ic_wx_fog;
+        return R.drawable.ic_wx_cloud;
     }
 
     private String networkText() {

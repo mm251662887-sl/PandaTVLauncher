@@ -25,7 +25,7 @@ public class TransferActivity extends BaseActivity {
 
     private LanTransferServer server;
     private ImageView ivQr;
-    private TextView tvUrl, tvState, tvQrTip, tvDir, tvEmpty, tvListTitle;
+    private TextView tvIp, tvPort, tvAlt, tvState, tvQrTip, tvDir, tvEmpty, tvListTitle;
     private LinearLayout llFiles;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -53,7 +53,9 @@ public class TransferActivity extends BaseActivity {
         applyImmersive(this);
 
         ivQr = findViewById(R.id.iv_qr);
-        tvUrl = findViewById(R.id.tv_url);
+        tvIp = findViewById(R.id.tv_ip);
+        tvPort = findViewById(R.id.tv_port);
+        tvAlt = findViewById(R.id.tv_alt);
         tvState = findViewById(R.id.tv_state);
         tvQrTip = findViewById(R.id.tv_qr_tip);
         tvDir = findViewById(R.id.tv_dir);
@@ -106,11 +108,27 @@ public class TransferActivity extends BaseActivity {
         if (p <= 0) {
             tvQrTip.setVisibility(View.VISIBLE);
             tvQrTip.setText("端口被占用，点「重新生成地址」重试");
+            tvIp.setText("未连接网络");
+            tvPort.setText("-");
             tvState.setText("启动失败");
             return;
         }
         String url = server.url();
-        tvUrl.setText(url);
+        java.util.List<String> ips = LanTransferServer.lanIps();
+        String main = ips.isEmpty() ? "127.0.0.1" : ips.get(0);
+        tvIp.setText(main);
+        tvPort.setText(String.valueOf(p));
+        StringBuilder alt = new StringBuilder();
+        for (int i = 1; i < ips.size(); i++) {
+            if (alt.length() > 0) alt.append("　");
+            alt.append("http://").append(ips.get(i)).append(":").append(p);
+        }
+        if (alt.length() > 0) {
+            tvAlt.setText("备用地址（主地址打不开时换这个）：" + alt);
+            tvAlt.setVisibility(View.VISIBLE);
+        } else {
+            tvAlt.setVisibility(View.GONE);
+        }
         Bitmap qr = QrCode.make(url, 720);
         if (qr != null) {
             ivQr.setImageBitmap(qr);
@@ -118,9 +136,9 @@ public class TransferActivity extends BaseActivity {
             tvQrTip.setVisibility(View.GONE);
         } else {
             tvQrTip.setVisibility(View.VISIBLE);
-            tvQrTip.setText("二维码生成失败，请直接输入上方地址");
+            tvQrTip.setText("二维码生成失败，请手动输入上方地址");
         }
-        tvState.setText("服务运行中 · 端口 " + p + " · 手机与电视需在同一 Wi-Fi");
+        tvState.setText("服务运行中 · 端口 " + p + " · 手机与电视要在同一个路由器/热点下");
         renderFiles();
     }
 
