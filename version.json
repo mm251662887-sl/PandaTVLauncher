@@ -2,5 +2,5 @@
   "versionCode": 26,
   "versionName": "2.1.0",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "1. 新增「文件互传」：桌面入口一键开启，扫码即用\n2. 手机浏览器上传/下载，APK 传完自动提示安装\n3. 零第三方服务器，全程局域网直连"
+  "changelog": "v2.1.0 新增局域网文件互传（二维码网页版）"
 }
