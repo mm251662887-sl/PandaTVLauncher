@@ -66,6 +66,18 @@ jobs:
           echo "code=${CODE}" >> $GITHUB_OUTPUT
           ls $ANDROID_HOME/build-tools/*/apksigner | tail -1 | xargs -I{} {} verify --print-certs "$OUT" | head -3 || true
 
+      - name: 清理 latest 里的旧安装包
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view latest --json assets -q '.assets[]|"\(.databaseId) \(.name)"' 2>/dev/null \
+            | while read -r id name; do
+                [ -z "$id" ] && continue
+                echo "删除旧安装包：$name"
+                gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id" > /dev/null || true
+              done
+
       - name: 发布到 latest Release（覆盖）
         uses: softprops/action-gh-release@v2
         with:
