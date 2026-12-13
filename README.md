@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.1.0-orange)
+![Version](https://img.shields.io/badge/version-2.1.1-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.1.0 (versionCode 26)`
+- 当前版本：`2.1.1 (versionCode 27)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -66,6 +66,7 @@ app/src/main/res/layout/      界面布局
 | --- | --- |
 | 系统级桌面，可设为默认开机启动 | `LauncherActivity` 同时注册 `CATEGORY_LAUNCHER` 与 `CATEGORY_HOME`，带 `stateNotNeeded`、`singleTask`、`clearTaskOnLaunch`；`BootReceiver` 监听 `BOOT_COMPLETED / MY_PACKAGE_REPLACED` 自动拉起 |
 | 缩到桌面不退出 | 直播中按 Home：支持画中画的手机/平板自动进入 16:9 小窗继续播；电视盒子等不支持画中画的设备会暂停但保留频道与进度，回到直播卡片即在原频道续播，不重新下载列表 |
+| 内置壁纸 | 5 张 1920×1080 内置壁纸（风景·海岸黄昏 / 美女·自然光人像 / 跑车·夜色霓虹 / 山水·水墨云峰 / 舞台·演唱会追光），设置页一键切换，另支持自定义图片与跟随系统壁纸 |
 | 文件互传（手机↔电视） | 桌面「文件互传」入口开启局域网 HTTP 服务，屏幕显示二维码；手机扫码在网页里上传文件到电视、或把电视上的文件下载到手机；收到的 APK 自动提示安装；服务仅在本页打开时对外提供 |
 | 开机直接看电视 | 设置页一键开关：开机 / 升级后跳过桌面直接进直播页，自动续播上次频道（无记录则播第一个台）；返回键补一次桌面再退出，不会掉到系统默认桌面 |
 | 免杀后台 | `KeepAliveService` 前台服务（`specialUse` 类型 + MIN 级常驻通知，Android 14 起也能从开机广播启动）、`onTaskRemoved` 定时自拉、电池优化白名单引导、厂商自启动管理跳转（华为/小米/OPPO/vivo/三星/魅族…） |
@@ -87,6 +88,9 @@ app/src/main/res/layout/      界面布局
 
 ## 一之一、版本更新记录
 
+- **2.1.1 (versionCode 27)**：内置 5 张壁纸。
+  - `res/drawable-nodpi/` 内置 1920×1080 JPEG（共约 1MB），`WallpaperHelper.BUILTIN_NAMES/BUILTIN_RES` 对应。
+  - 设置 → 桌面壁纸 → 内置壁纸，单选即生效；位图静态缓存，避免 onResume 反复解码。
 - **2.1.0 (versionCode 26)**：新增局域网「文件互传」。
   - 桌面新增入口卡片；进入后自建 HTTP 服务（默认 8080，占用自动顺延）并显示二维码与地址。
   - 手机扫码打开网页即可上传（支持多选、带进度条）、浏览电视已收文件、下载、删除。

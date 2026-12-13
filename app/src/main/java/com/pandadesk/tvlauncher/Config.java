@@ -145,6 +145,7 @@ public final class Config {
     public static final int WALLPAPER_DEFAULT = 0;   // 内置渐变
     public static final int WALLPAPER_SYSTEM = 1;    // 跟随系统壁纸
     public static final int WALLPAPER_CUSTOM = 2;    // 自定义图片
+    public static final int WALLPAPER_BUILTIN = 3;   // 内置壁纸（风景/美女/跑车/山水/舞台）
 
     public static int wallpaperType() {
         return p().getInt("wallpaper_type", WALLPAPER_DEFAULT);
@@ -152,6 +153,15 @@ public final class Config {
 
     public static void setWallpaperType(int type) {
         p().edit().putInt("wallpaper_type", type).apply();
+    }
+
+    /** 内置壁纸序号（对应 WallpaperHelper.BUILTIN_NAMES） */
+    public static int builtinWallpaper() {
+        return p().getInt("wallpaper_builtin", 0);
+    }
+
+    public static void setBuiltinWallpaper(int index) {
+        p().edit().putInt("wallpaper_builtin", index).apply();
     }
 
     public static String wallpaperPath() {

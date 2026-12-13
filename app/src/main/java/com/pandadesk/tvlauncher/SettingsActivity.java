@@ -822,15 +822,17 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void chooseWallpaper() {
-        final String[] items = {"选择本地图片", "跟随系统壁纸", "恢复默认渐变"};
+        final String[] items = {"内置壁纸（5 张）", "选择本地图片", "跟随系统壁纸", "恢复默认渐变"};
         new android.app.AlertDialog.Builder(this)
                 .setTitle("桌面壁纸")
                 .setItems(items, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         if (which == 0) {
-                            pickWallpaperImage();
+                            chooseBuiltinWallpaper();
                         } else if (which == 1) {
+                            pickWallpaperImage();
+                        } else if (which == 2) {
                             Config.setWallpaperType(Config.WALLPAPER_SYSTEM);
                             toast("已跟随系统壁纸");
                             rebuild();
@@ -841,6 +843,26 @@ public class SettingsActivity extends BaseActivity {
                         }
                     }
                 })
+                .show();
+    }
+
+    /** 内置 5 张壁纸单选，选中即生效 */
+    private void chooseBuiltinWallpaper() {
+        int cur = Config.wallpaperType() == Config.WALLPAPER_BUILTIN ? Config.builtinWallpaper() : 0;
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("内置壁纸")
+                .setSingleChoiceItems(WallpaperHelper.BUILTIN_NAMES, cur,
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Config.setBuiltinWallpaper(which);
+                                Config.setWallpaperType(Config.WALLPAPER_BUILTIN);
+                                dialog.dismiss();
+                                toast("已切换壁纸：" + WallpaperHelper.builtinName(which));
+                                rebuild();
+                            }
+                        })
+                .setNegativeButton("取消", null)
                 .show();
     }
 

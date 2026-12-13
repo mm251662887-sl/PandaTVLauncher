@@ -25,6 +25,50 @@ public final class WallpaperHelper {
     private WallpaperHelper() {
     }
 
+    /** 内置壁纸：名称与资源一一对应，顺序即选择列表顺序 */
+    public static final String[] BUILTIN_NAMES = {
+            "风景 · 海岸黄昏",
+            "美女 · 自然光人像",
+            "跑车 · 夜色霓虹",
+            "山水 · 水墨云峰",
+            "舞台 · 演唱会追光"
+    };
+
+    public static final int[] BUILTIN_RES = {
+            R.drawable.wall_scenery,
+            R.drawable.wall_beauty,
+            R.drawable.wall_car,
+            R.drawable.wall_mountain,
+            R.drawable.wall_star
+    };
+
+    public static int builtinCount() {
+        return BUILTIN_RES.length;
+    }
+
+    public static String builtinName(int index) {
+        if (index < 0 || index >= BUILTIN_NAMES.length) return BUILTIN_NAMES[0];
+        return BUILTIN_NAMES[index];
+    }
+
+    private static final Bitmap[] BUILTIN_CACHE = new Bitmap[BUILTIN_RES.length];
+
+    public static Bitmap builtinBitmap(Context c, int index) {
+        int i = index < 0 || index >= BUILTIN_RES.length ? 0 : index;
+        Bitmap cached = BUILTIN_CACHE[i];
+        if (cached != null && !cached.isRecycled()) return cached;
+        try {
+            int res = BUILTIN_RES[i];
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inPreferredConfig = Bitmap.Config.RGB_565;
+            Bitmap b = BitmapFactory.decodeResource(c.getResources(), res, o);
+            if (b != null) BUILTIN_CACHE[i] = b;
+            return b;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static File customFile(Context c) {
         String path = Config.wallpaperPath();
         if (path != null && !path.isEmpty()) {
@@ -40,6 +84,8 @@ public final class WallpaperHelper {
                 return "跟随系统壁纸";
             case Config.WALLPAPER_CUSTOM:
                 return "自定义图片";
+            case Config.WALLPAPER_BUILTIN:
+                return "内置壁纸 · " + builtinName(Config.builtinWallpaper());
             default:
                 return "默认渐变";
         }
@@ -54,6 +100,8 @@ public final class WallpaperHelper {
             bmp = decode(customFile(c));
         } else if (type == Config.WALLPAPER_SYSTEM) {
             bmp = systemWallpaper(c);
+        } else if (type == Config.WALLPAPER_BUILTIN) {
+            bmp = builtinBitmap(c, Config.builtinWallpaper());
         }
         if (bmp == null) {
             iv.setImageDrawable(null);
