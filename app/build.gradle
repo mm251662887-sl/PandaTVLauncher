@@ -10,8 +10,8 @@ android {
         applicationId "com.pandadesk.tvlauncher"
         minSdk 21
         targetSdk 34
-        versionCode 22
-        versionName "2.0.0"
+        versionCode 23
+        versionName "2.0.1"
         resConfigs "zh", "en"
     }
 

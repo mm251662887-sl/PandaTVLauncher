@@ -450,7 +450,18 @@ public class SettingsActivity extends BaseActivity {
 
         // ---------- 关于 ----------
         addSection("关于");
-        addRow("熊猫TV桌面", "平板 / 智能电视多功能桌面 · 单 Activity 启动器 + 直播 + 应用分发", null, null);
+        addRow("熊猫TV桌面", "免费开源的电视桌面 · 版本 " + versionLabel(), "v" +
+                (BuildConfig.VERSION_NAME == null ? "?" : BuildConfig.VERSION_NAME), null);
+        addRow("作者", "个人开发者 · 有问题或建议欢迎加 QQ 交流", "QQ 251662887",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        copyToClipboard("251662887");
+                        toast("QQ 号 251662887 已复制，去 QQ 搜索添加");
+                    }
+                });
+        addRow("开源许可", "GPL-3.0，可自由使用、修改、分发；修改后分发需同样开源", null, null);
+        addRow("项目主页", "源码、更新日志与问题反馈都在 GitHub 上", "GitHub", null);
         addRow("开源组件", "AndroidX、Media3(ExoPlayer)、RecyclerView", null, null);
         addRow("提示", "按返回键退出本页；桌面页返回键不会退出", null, null);
     }
@@ -611,6 +622,11 @@ public class SettingsActivity extends BaseActivity {
             openSystemPage(android.provider.Settings.ACTION_SETTINGS);
             toast("该机型没有开发者选项页，已打开系统设置首页");
         }
+    }
+
+    /** 「2.0.0 (22)」用于关于页展示 */
+    private String versionLabel() {
+        return BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")";
     }
 
     private void addSection(String name) {

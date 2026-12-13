@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "2.0.0",
-  "apkUrl": "https://your-domain.com/pandatv/PandaTVLauncher-2.0.0.apk",
-  "changelog": "1. 直播页顶栏改版：大字频道名 + 操作提示 + 右上角系统时间（时间常显）\n2. 底部导航条改为「CH40 频道名 / ‹上一台 / 频道列表 / 下一台› / 菜单」\n3. 内置标准频道目录：CCTV1–17（含5+、4欧洲/美洲）、全国省级卫视、CHC 电影、地方、音乐、儿童、体育、纪录\n4. 分类顺序固定，缺台自动生成占位并在首次进入时自动补源，列表标「无源」\n5. 暂停/画面比例/刷新源/收藏 收进「菜单」弹窗"
+  "versionCode": 23,
+  "versionName": "2.0.1",
+  "apkUrl": "https://your-domain.com/pandatv/PandaTVLauncher-2.0.1.apk",
+  "changelog": "1. 设置页「关于」补充作者信息（QQ 251662887，点击复制）\n2. 显示开源许可 GPL-3.0 说明\n3. 关于页显示当前版本号\n4. 项目已在 GitHub 开源，源码与 Releases 可直接获取"
 }

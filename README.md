@@ -4,10 +4,10 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.0.0-orange)
+![Version](https://img.shields.io/badge/version-2.0.1-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.0.0 (versionCode 22)`
+- 当前版本：`2.0.1 (versionCode 23)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -38,6 +38,17 @@ app/src/main/java/com/pandadesk/tvlauncher/
 └── ...
 app/src/main/res/layout/      界面布局
 ```
+
+## 关于作者
+
+| | |
+| --- | --- |
+| 作者 | 独立开发者（个人项目） |
+| 联系 / 反馈 | **QQ：251662887**（加好友请注明「熊猫TV桌面」） |
+| 项目定位 | 完全免费、无广告、无内购，代码全开源，欢迎自编译、二创、提 PR |
+| 打赏 | 不需要。觉得好用就把项目分享给需要的人，或者在 GitHub 点个 Star |
+
+遇到问题优先在 [Issues](../../issues) 里提，附上机型、系统版本和崩溃日志（应用内「功能设置 → 关于 → 崩溃日志」可一键复制），比口头描述好定位得多。
 
 ## 免责声明
 
@@ -72,6 +83,9 @@ app/src/main/res/layout/      界面布局
 
 ## 一之一、版本更新记录
 
+- **2.0.1 (versionCode 23)**：补充作者与开源信息。
+  - 设置页「关于」新增作者 QQ（点一下自动复制）、GPL-3.0 许可说明、版本号展示。
+  - README 增加「关于作者」与开源说明，仓库不含签名私钥。
 - **2.0.0 (versionCode 22)**：直播页按 IPTV 机顶盒截图改版。
   - 顶栏：26sp 大字频道名 + 操作提示（↑↓ 换台 · OK 频道列表 · 数字键选台）+ 右上角 `HH:mm` 系统时间；播放中只收起频道名与提示，时间常显。
   - 底栏：`CH号 + 频道名`，右侧 `‹上一台 / 频道列表 / 下一台› / 菜单`，暂停、画面比例、刷新源、收藏都收进「菜单」。
