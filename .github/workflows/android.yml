@@ -25,8 +25,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: 准备 Android SDK 组件
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER=$(ls $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1 || echo sdkmanager)
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          ls $ANDROID_HOME/platforms && ls $ANDROID_HOME/build-tools
 
       - name: 解码签名私钥（配置了 Secret 才执行）
         if: env.KS_B64 != ''
