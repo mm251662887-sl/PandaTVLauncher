@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "2.0.1",
-  "apkUrl": "https://your-domain.com/pandatv/PandaTVLauncher-2.0.1.apk",
-  "changelog": "1. 设置页「关于」补充作者信息（QQ 251662887，点击复制）\n2. 显示开源许可 GPL-3.0 说明\n3. 关于页显示当前版本号\n4. 项目已在 GitHub 开源，源码与 Releases 可直接获取"
+  "versionCode": 24,
+  "versionName": "2.0.2",
+  "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-2.0.2.apk",
+  "changelog": "1. 项目正式在 GitHub 开源（GPL-3.0）\n2. 设置 → 关于 →「项目主页」可跳转仓库\n3. 关于页显示作者 QQ 251662887（点击复制）\n4. 无功能变更，稳定版"
 }

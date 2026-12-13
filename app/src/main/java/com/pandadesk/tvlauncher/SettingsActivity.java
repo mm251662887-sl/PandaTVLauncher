@@ -461,7 +461,19 @@ public class SettingsActivity extends BaseActivity {
                     }
                 });
         addRow("开源许可", "GPL-3.0，可自由使用、修改、分发；修改后分发需同样开源", null, null);
-        addRow("项目主页", "源码、更新日志与问题反馈都在 GitHub 上", "GitHub", null);
+        addRow("项目主页", "源码、更新日志与问题反馈都在 GitHub 上", "GitHub",
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        try {
+                            startActivity(new Intent(Intent.ACTION_VIEW,
+                                    android.net.Uri.parse("https://github.com/mm251662887-sl/PandaTVLauncher")));
+                        } catch (Throwable t) {
+                            copyToClipboard("https://github.com/mm251662887-sl/PandaTVLauncher");
+                            toast("已复制仓库地址，可用手机浏览器打开");
+                        }
+                    }
+                });
         addRow("开源组件", "AndroidX、Media3(ExoPlayer)、RecyclerView", null, null);
         addRow("提示", "按返回键退出本页；桌面页返回键不会退出", null, null);
     }

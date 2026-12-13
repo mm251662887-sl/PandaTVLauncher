@@ -3,11 +3,12 @@
 > 一款免费、开源、无广告、无内购的 Android 电视桌面。可设为默认桌面、开机直接进直播，内置 IPTV 直播（多源自动换源）、本地 U 盘播放、应用安装与在线更新。
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.0.1-orange)
+![Version](https://img.shields.io/badge/version-2.0.2-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.0.1 (versionCode 23)`
+- 当前版本：`2.0.2 (versionCode 24)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -16,14 +17,16 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/<your-name>/PandaTVLauncher.git
+git clone https://github.com/mm251662887-sl/PandaTVLauncher.git
 cd PandaTVLauncher
 # 需要 JDK 17 + Android SDK 34；没有 keystore 会自动用 debug 签名
 ./gradlew assembleRelease
 # 产物：app/build/outputs/apk/release/app-release.apk
 ```
 
-也可以在 [Releases](../../releases) 里直接下载编译好的 APK，装到电视 / 盒子上。
+也可以在 [Releases](https://github.com/mm251662887-sl/PandaTVLauncher/releases) 里直接下载编译好的 APK，装到电视 / 盒子上。
+
+有问题请到 [Issues](https://github.com/mm251662887-sl/PandaTVLauncher/issues) 反馈。
 
 ## 目录结构
 
@@ -83,6 +86,9 @@ app/src/main/res/layout/      界面布局
 
 ## 一之一、版本更新记录
 
+- **2.0.2 (versionCode 24)**：正式开源发布。
+  - 设置 → 关于 →「项目主页」可直接跳转 GitHub 仓库。
+  - README 补充 clone 地址、Star/Issue 入口，仓库镜像可一键构建。
 - **2.0.1 (versionCode 23)**：补充作者与开源信息。
   - 设置页「关于」新增作者 QQ（点一下自动复制）、GPL-3.0 许可说明、版本号展示。
   - README 增加「关于作者」与开源说明，仓库不含签名私钥。
