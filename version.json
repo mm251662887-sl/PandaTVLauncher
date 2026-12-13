@@ -2,5 +2,5 @@
   "versionCode": 29,
   "versionName": "2.3.0",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "v2.3.0 内置精选直播源：6326 条候选实测筛出 239 条可用地址，央视 20/20、卫视 36/36 全都能点开；新增 7 个在线源与 TXT 源解析"
+  "changelog": "v2.3.0: 内置 239 条实测可用直播源（央视20/20、卫视36/36），默认源扩到7个，新增TXT源解析"
 }
