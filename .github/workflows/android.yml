@@ -71,7 +71,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release view latest --json assets -q '.assets[]|"\(.databaseId) \(.name)"' 2>/dev/null \
+          gh api "repos/${{ github.repository }}/releases/tags/latest" -q '.assets[]|"\(.id) \(.name)"' 2>/dev/null \
             | while read -r id name; do
                 [ -z "$id" ] && continue
                 echo "删除旧安装包：$name"
