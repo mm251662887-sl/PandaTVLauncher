@@ -2,5 +2,5 @@
   "versionCode": 25,
   "versionName": "2.0.3",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "1. 内置更新地址指向开源仓库，可直接在应用内检查更新\n2. GitHub Actions 每次推送自动构建并覆盖 latest 发布版\n3. 项目主页可一键跳转 GitHub"
+  "changelog": "v2.0.3 接入自动更新 + 构建产物固定命名"
 }
