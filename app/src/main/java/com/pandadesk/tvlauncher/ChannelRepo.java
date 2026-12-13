@@ -178,12 +178,12 @@ public final class ChannelRepo {
                 SourceRepo.readFile(SourceRepo.cacheFile(c, SourceRepo.FILE_UDP))));
         merge(index, merged, M3uParser.parse(
                 SourceRepo.readFile(SourceRepo.cacheFile(c, SourceRepo.FILE_OFFICIAL))));
+        // 内置精选源排在用户自有源之后、在线源之前：里面是逐条实测能连的地址，
+        // 保证「打开就有台可看」，在线源命中同频道时进 extra，播放失败自动换源
+        merge(index, merged, M3uParser.parse(readAsset(c, "default_channels.m3u")));
         List<String> urls = Config.channelUrls();
         for (int i = 0; i < urls.size(); i++) {
             merge(index, merged, M3uParser.parse(readFile(cacheFile(c, i))));
-        }
-        if (merged.isEmpty()) {
-            merge(index, merged, M3uParser.parse(readAsset(c, "default_channels.m3u")));
         }
         if (merged.isEmpty()) merged = demo();
         return merged;

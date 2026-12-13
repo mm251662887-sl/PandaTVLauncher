@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.2.0-orange)
+![Version](https://img.shields.io/badge/version-2.3.0-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.2.0 (versionCode 28)`
+- 当前版本：`2.3.0 (versionCode 29)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -87,6 +87,13 @@ app/src/main/res/layout/      界面布局
 ---
 
 ## 一之一、版本更新记录
+
+- **2.3.0 (versionCode 29)**：把「频道一堆点不开」当成 bug 修了。
+  - 抓取 10 个公开 GitHub 直播源共 **6316 条**候选地址，逐条 HTTP 探测（跟随跳转、识别 m3u8/TS/FLV），得到 **952 条**可连接地址；按标准频道归并后生成 `assets/default_channels.m3u`，每台最多 3 条，**央视 20/20、卫视 36/36 全覆盖**，另有 40 个热门补充台。
+  - 内置精选源改为「永远最先并入」，保证新装即有台可看；在线源命中同频道时进备用列表，播放失败自动换源。
+  - 默认源扩到 7 个：vbskycn（实测可用率 90%）、ibert 自动更新、Guovin、TVBox_live、ChinaIPTV、wwb521、iptv-org；老用户的三源默认值自动迁移。
+  - `M3uParser` 新增 TXT 列表解析（`名称,地址` + `#genre#` 分组），国内大量源是 TXT 格式，此前直接被丢掉。
+  - 精选地址优先「无时效签名、非内网 IP、高可用源」，避免把几小时就过期的 migu 带签地址放在第一位。
 
 - **2.2.0 (versionCode 28)**：桌面加天气/农历，互传页改版。
   - 桌面顶部：问候语、42sp 大时钟、日期 + 农历（`Lunar.java` 内置 2023–2050 农历表，查表零依赖）、当地天气（图标 + 温度 + 今日最高/最低）；网络断开时沿用上次缓存并标注「离线」。

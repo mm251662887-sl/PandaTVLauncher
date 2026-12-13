@@ -53,6 +53,10 @@ public final class M3uParser {
         List<Channel> list = new ArrayList<>();
         if (text == null) return list;
         String[] lines = text.replace("\r", "").split("\n");
+        // 没有 #EXTINF 但形如「名称,http://...」的 TXT 列表（TVBox / DIYP 常见）走另一套解析
+        if (!text.contains("#EXTINF") && text.contains("://")) {
+            return parseTxt(lines);
+        }
         Channel pending = null;
         for (String raw : lines) {
             String line = raw.trim();
@@ -81,6 +85,45 @@ public final class M3uParser {
                 }
                 pending = null;
             }
+        }
+        return list;
+    }
+
+    /**
+     * TXT 格式解析：
+     * <pre>
+     * #genre#               → 分类切换
+     * ## 📺央视频道,#genre#
+     * CCTV-1,http://xxx.m3u8
+     * </pre>
+     * 只认「名称,地址」且地址是 http/rtmp/rtsp/udp 的行。
+     */
+    private static List<Channel> parseTxt(String[] lines) {
+        List<Channel> list = new ArrayList<>();
+        String group = "其他";
+        for (String raw : lines) {
+            String line = raw.trim();
+            if (line.isEmpty()) continue;
+            if (line.contains("#genre#")) {
+                String g = line.substring(0, line.indexOf("#genre#"));
+                g = g.replace("#", "").replaceAll("^[\\p{So}\\p{Sk}\\s]+", "").trim();
+                if (!g.isEmpty()) group = localize(g);
+                continue;
+            }
+            if (line.startsWith("#")) continue;
+            int comma = line.indexOf(',');
+            if (comma <= 0) continue;
+            String name = cleanName(line.substring(0, comma).trim());
+            String url = line.substring(comma + 1).trim();
+            if (name.isEmpty() || url.isEmpty()) continue;
+            if (!(url.startsWith("http") || url.startsWith("rtmp") || url.startsWith("rtsp")
+                    || url.startsWith("udp"))) continue;
+            if (isMetaName(name)) continue;
+            Channel ch = new Channel();
+            ch.name = Channel.pretty(name);
+            ch.group = group;
+            ch.url = url;
+            list.add(ch);
         }
         return list;
     }

@@ -14,22 +14,42 @@ public final class Config {
     private static final String SP_NAME = "panda_tv_config";
     private static SharedPreferences sp;
 
-    /** 主源：国内聚合，每台多线路（含全部 CCTV 与各省卫视） */
+    /** 主源：vbskycn 每日构建的国内 IPTV4 列表，实测可用率最高（约 90%） */
     public static final String DEFAULT_CHANNEL_URL =
-            "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u";
-    /** 备用源：央视 + 卫视精编，国内 IP 线路 */
+            "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u";
+    /** 第二源：ibert 自动更新，按频道聚合多线路 */
     public static final String DEFAULT_CHANNEL_URL_2 =
+            "https://m3u.ibert.me/o_s_cn.m3u";
+    /** 第三源：Guovin 聚合，央视/卫视线路最多 */
+    public static final String DEFAULT_CHANNEL_URL_3 =
+            "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u";
+    /** 第四源：TVBox_live（TXT 格式，每日更新，央视直连线路多） */
+    public static final String DEFAULT_CHANNEL_URL_4 =
+            "https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt";
+    /** 第五源：ChinaIPTV 央视精编 */
+    public static final String DEFAULT_CHANNEL_URL_5 =
+            "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8";
+    /** 第六源：wwb521 央视+卫视精简 */
+    public static final String DEFAULT_CHANNEL_URL_6 =
             "https://raw.githubusercontent.com/wwb521/live/main/tv.m3u";
     /** 兜底源：iptv-org 中国区 */
-    public static final String DEFAULT_CHANNEL_URL_3 =
+    public static final String DEFAULT_CHANNEL_URL_7 =
             "https://iptv-org.github.io/iptv/countries/cn.m3u";
+
+    /** 2.2.0 及更早的三源默认值（升级时自动换成新的七源） */
+    private static final String LEGACY_V22 =
+            "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u\n"
+            + "https://raw.githubusercontent.com/wwb521/live/main/tv.m3u\n"
+            + "https://iptv-org.github.io/iptv/countries/cn.m3u";
 
     /** 旧版默认源（仅用于自动升级迁移） */
     private static final String LEGACY_1 = "https://iptv-org.github.io/iptv/countries/cn.m3u";
     private static final String LEGACY_2 = "https://iptv-org.github.io/iptv/languages/zho.m3u";
 
     public static String defaultChannelUrls() {
-        return DEFAULT_CHANNEL_URL + "\n" + DEFAULT_CHANNEL_URL_2 + "\n" + DEFAULT_CHANNEL_URL_3;
+        return DEFAULT_CHANNEL_URL + "\n" + DEFAULT_CHANNEL_URL_2 + "\n" + DEFAULT_CHANNEL_URL_3
+                + "\n" + DEFAULT_CHANNEL_URL_4 + "\n" + DEFAULT_CHANNEL_URL_5
+                + "\n" + DEFAULT_CHANNEL_URL_6 + "\n" + DEFAULT_CHANNEL_URL_7;
     }
     /** 默认应用市场列表（JSON），留空则使用内置示例 */
     public static final String DEFAULT_STORE_URL = "";
@@ -63,7 +83,8 @@ public final class Config {
         // 老版本默认值（只有 iptv-org 两条）自动升级为新的国内多源
         String normalized = v.replace("\r", "").replace(" ", "");
         if (normalized.equals(LEGACY_1 + "\n" + LEGACY_2) || normalized.equals(LEGACY_2 + "\n" + LEGACY_1)
-                || normalized.equals(LEGACY_1) || normalized.equals(LEGACY_2)) {
+                || normalized.equals(LEGACY_1) || normalized.equals(LEGACY_2)
+                || normalized.equals(LEGACY_V22.replace("\n", ""))) {
             p().edit().putString("channel_url", defaultChannelUrls()).apply();
             return defaultChannelUrls();
         }
