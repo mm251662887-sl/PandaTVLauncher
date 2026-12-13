@@ -2,5 +2,5 @@
   "versionCode": 27,
   "versionName": "2.1.1",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "v2.1.1 内置 5 张壁纸（风景/美女/跑车/山水/舞台）"
+  "changelog": "ci: 清理旧安装包改用 REST 资产 id，确保真正删干净"
 }
