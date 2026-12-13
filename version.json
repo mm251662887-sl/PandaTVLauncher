@@ -2,5 +2,5 @@
   "versionCode": 28,
   "versionName": "2.2.0",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "v2.2.0 桌面显示实时天气、日期与农历；文件互传显性显示 IP 与端口，大文件传输提速百倍"
+  "changelog": "v2.2.0: 桌面实时天气+日期农历，文件互传显性显示 IP/端口并修复大文件传输慢"
 }
