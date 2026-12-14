@@ -58,6 +58,8 @@ public final class LanTransferServer {
     private final ExecutorService pool = Executors.newFixedThreadPool(4);
     private final AtomicInteger counter = new AtomicInteger(0);
     private volatile boolean running = false;
+    /** 配对码：每次启动随机生成，URL 里带上它，局域网里的陌生设备即便猜到 IP 也读不到文件 */
+    private volatile String token = "";
     private int port = DEFAULT_PORT;
     private File dir;
     private Listener listener;
@@ -110,6 +112,7 @@ public final class LanTransferServer {
     /** 启动；端口占用就往后顺延几个 */
     public synchronized int start() {
         if (isRunning()) return port;
+        token = newToken();
         for (int p = port; p < port + 10; p++) {
             try {
                 server = new ServerSocket(p);
@@ -158,7 +161,29 @@ public final class LanTransferServer {
 
     public String url() {
         String ip = lanIp();
-        return "http://" + (ip == null ? "127.0.0.1" : ip) + ":" + port + "/";
+        return "http://" + (ip == null ? "127.0.0.1" : ip) + ":" + port + "/?k=" + token;
+    }
+
+    /** 当前配对码（电视上显示给用户，手机上输地址时要用） */
+    public String token() {
+        return token;
+    }
+
+    private static String newToken() {
+        final String chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 去掉 0/O/1/I 等易混字符
+        java.security.SecureRandom rnd = new java.security.SecureRandom();
+        StringBuilder sb = new StringBuilder(6);
+        for (int i = 0; i < 6; i++) sb.append(chars.charAt(rnd.nextInt(chars.length())));
+        return sb.toString();
+    }
+
+    /** 校验配对码：来自 query 的 k 参数，或请求头 X-Panda-Key */
+    private boolean authorized(Map<String, String> params, Map<String, String> headers) {
+        String t = token;
+        if (t == null || t.isEmpty()) return true;  // 未启动时不做校验（仅在测试构造下出现）
+        String given = params.get("k");
+        if (given == null || given.isEmpty()) given = headers.get("x-panda-key");
+        return given != null && given.trim().equalsIgnoreCase(t);
     }
 
     /** 所有可用局域网 IPv4，第一个为主地址 */
@@ -258,8 +283,17 @@ public final class LanTransferServer {
             }
             Map<String, String> params = parseQuery(query);
 
+            // 除了 favicon，所有请求都要带配对码；没带就返回输入页，不泄露文件列表
+            boolean pairing = authorized(params, headers);
+            if (!pairing && !"/favicon.ico".equals(path)) {
+                byte[] body = UNAUTHORIZED.getBytes("UTF-8");
+                write(out, 401, "Unauthorized", "text/html; charset=utf-8", body);
+                out.flush();
+                return;
+            }
+
             if ("/".equals(path) || "/index.html".equals(path)) {
-                byte[] body = HTML.getBytes("UTF-8");
+                byte[] body = html().getBytes("UTF-8");
                 write(out, 200, "OK", "text/html; charset=utf-8", body);
             } else if ("/api/list".equals(path)) {
                 write(out, 200, "OK", "application/json; charset=utf-8", listJson().getBytes("UTF-8"));
@@ -626,6 +660,23 @@ public final class LanTransferServer {
     }
 
     /** 手机端网页：单页，上传 + 列表 + 下载 + 删除 */
+    private String html() {
+        String k = token == null ? "" : token;
+        return HTML.replace("__KEY__", k);
+    }
+
+    private static final String UNAUTHORIZED = "<!DOCTYPE html><html lang=\"zh-CN\"><head>"
+            + "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            + "<title>需要配对码</title><style>body{margin:0;padding:32px 20px;background:#0f1115;"
+            + "color:#e8ecf3;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}"
+            + "h1{font-size:17px;margin:0 0 10px}p{color:#8b94a6;font-size:14px;line-height:1.7}"
+            + "code{background:#1a1e26;padding:2px 6px;border-radius:6px;color:#4c8dff}</style></head><body>"
+            + "<h1>这台电视需要配对码</h1>"
+            + "<p>请用手机扫描电视上的二维码，或在地址后面加上配对码：<br>"
+            + "<code>http://电视IP:端口/?k=配对码</code></p>"
+            + "<p>配对码显示在「文件互传」页面，每次开启服务会随机更换。</p>"
+            + "</body></html>";
+
     private static final String HTML = "<!DOCTYPE html><html lang=\"zh-CN\"><head>"
             + "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             + "<title>熊猫TV桌面 · 文件互传</title><style>"
@@ -652,23 +703,24 @@ public final class LanTransferServer {
             + "<input id=\"f\" type=\"file\" multiple><div id=\"bar\"><i></i></div></div>"
             + "<div class=\"card\"><ul id=\"list\"><li class=\"empty\">加载中…</li></ul></div>"
             + "<script>"
+            + "const KEY='__KEY__',Q='?k='+KEY;"
             + "const list=document.getElementById('list'),bar=document.getElementById('bar');"
             + "function fmt(n){if(n>1048576)return (n/1048576).toFixed(1)+' MB';if(n>1024)return (n/1024).toFixed(0)+' KB';return n+' B'}"
             + "function esc(s){return s.replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]))}"
-            + "function refresh(){fetch('/api/list').then(r=>r.json()).then(d=>{"
+            + "function refresh(){fetch('/api/list'+Q).then(r=>r.json()).then(d=>{"
             + "if(!d.files.length){list.innerHTML='<li class=\"empty\">还没有文件，先在上面选一个吧</li>';return}"
             + "list.innerHTML=d.files.map(f=>'<li><span class=\"nm\">'+esc(f.name)+'</span>'"
             + "+'<span class=\"sz\">'+fmt(f.size)+'</span>'"
-            + "+'<a class=\"dl\" href=\"/api/download?name='+encodeURIComponent(f.name)+'\">下载</a>'"
+            + "+'<a class=\"dl\" href=\"/api/download?name='+encodeURIComponent(f.name)+'&k='+KEY+'\">下载</a>'"
             + "+'<button class=\"del\" data-n=\"'+esc(f.name)+'\">删除</button></li>').join('');"
             + "list.querySelectorAll('button.del').forEach(b=>b.onclick=()=>{"
-            + "if(confirm('删除 '+b.dataset.n+' ?'))fetch('/api/delete?name='+encodeURIComponent(b.dataset.n),{method:'POST'}).then(refresh)})"
+            + "if(confirm('删除 '+b.dataset.n+' ?'))fetch('/api/delete?name='+encodeURIComponent(b.dataset.n)+'&k='+KEY,{method:'POST'}).then(refresh)})"
             + "})}"
             + "document.getElementById('f').onchange=function(){"
             + "const fs=[...this.files];if(!fs.length)return;bar.style.display='block';"
             + "let i=0;(function next(){if(i>=fs.length){bar.style.display='none';this.value='';refresh();return}"
             + "const fd=new FormData();fd.append('file',fs[i]);const x=new XMLHttpRequest();"
-            + "x.open('POST','/api/upload');x.upload.onprogress=e=>{if(e.lengthComputable){"
+            + "x.open('POST','/api/upload'+Q);x.upload.onprogress=e=>{if(e.lengthComputable){"
             + "bar.firstElementChild.style.width=((i+e.loaded/e.total)/fs.length*100)+'%'}};"
             + "x.onload=()=>{i++;next()};x.onerror=()=>{alert('上传失败：'+fs[i].name);i++;next()};"
             + "x.send(fd)})()};refresh();setInterval(refresh,4000);"

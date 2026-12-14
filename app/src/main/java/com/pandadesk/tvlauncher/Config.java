@@ -542,6 +542,15 @@ public final class Config {
                 .putString("dl_" + id + "_title", title).apply();
     }
 
+    /** 标记这次下载是「应用自身更新」，安装前必须校验包名与签名 */
+    public static void markUpdateDownload(long id) {
+        p().edit().putBoolean("dl_" + id + "_upd", true).apply();
+    }
+
+    public static boolean isUpdateDownload(long id) {
+        return p().getBoolean("dl_" + id + "_upd", false);
+    }
+
     public static String downloadPath(long id) {
         return p().getString("dl_" + id + "_path", "");
     }
@@ -551,7 +560,8 @@ public final class Config {
     }
 
     public static void removeDownload(long id) {
-        p().edit().remove("dl_" + id + "_path").remove("dl_" + id + "_title").apply();
+        p().edit().remove("dl_" + id + "_path").remove("dl_" + id + "_title")
+                .remove("dl_" + id + "_upd").apply();
     }
 
     // ---------- 其他 ----------

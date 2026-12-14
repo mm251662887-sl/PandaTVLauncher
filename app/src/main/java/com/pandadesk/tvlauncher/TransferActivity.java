@@ -25,7 +25,7 @@ public class TransferActivity extends BaseActivity {
 
     private LanTransferServer server;
     private ImageView ivQr;
-    private TextView tvIp, tvPort, tvAlt, tvState, tvQrTip, tvDir, tvEmpty, tvListTitle;
+    private TextView tvIp, tvPort, tvAlt, tvCode, tvState, tvQrTip, tvDir, tvEmpty, tvListTitle;
     private LinearLayout llFiles;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -56,6 +56,7 @@ public class TransferActivity extends BaseActivity {
         tvIp = findViewById(R.id.tv_ip);
         tvPort = findViewById(R.id.tv_port);
         tvAlt = findViewById(R.id.tv_alt);
+        tvCode = findViewById(R.id.tv_code);
         tvState = findViewById(R.id.tv_state);
         tvQrTip = findViewById(R.id.tv_qr_tip);
         tvDir = findViewById(R.id.tv_dir);
@@ -118,6 +119,7 @@ public class TransferActivity extends BaseActivity {
         String main = ips.isEmpty() ? "127.0.0.1" : ips.get(0);
         tvIp.setText(main);
         tvPort.setText(String.valueOf(p));
+        tvCode.setText("配对码 " + server.token() + " · 手动输地址时要带上，例如 http://" + main + ":" + p + "/?k=" + server.token());
         StringBuilder alt = new StringBuilder();
         for (int i = 1; i < ips.size(); i++) {
             if (alt.length() > 0) alt.append("　");
@@ -138,7 +140,7 @@ public class TransferActivity extends BaseActivity {
             tvQrTip.setVisibility(View.VISIBLE);
             tvQrTip.setText("二维码生成失败，请手动输入上方地址");
         }
-        tvState.setText("服务运行中 · 端口 " + p + " · 手机与电视要在同一个路由器/热点下");
+        tvState.setText("服务运行中 · 只有扫这个码（或输带配对码的地址）才能传文件");
         renderFiles();
     }
 

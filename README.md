@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.3.0-orange)
+![Version](https://img.shields.io/badge/version-2.4.0-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.3.0 (versionCode 29)`
+- 当前版本：`2.4.0 (versionCode 30)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -87,6 +87,13 @@ app/src/main/res/layout/      界面布局
 ---
 
 ## 一之一、版本更新记录
+
+- **2.4.0 (versionCode 30)**：安全与工程化。
+  - 文件互传加**配对码**：服务启动随机生成 6 位码，写进二维码 URL（`/?k=XXXXXX`），所有接口（列表/上传/下载/删除）都要校验；没带码直接 401 拦掉，页面也不再吐文件列表。电视端把配对码单独显示出来，手动输地址也用得上。
+  - 更新包**安装前校验**：下载完标记为「更新包」，安装前比对包名与签名证书 SHA-256，和自己不一致直接删包并提示，防中间人替换；非 HTTPS 更新源会在对话框里明确警告。
+  - 开启 **R8**（`minifyEnabled` + `shrinkResources`）：APK 从 6.27MB 降到 **3.3MB**，规则见 `app/proguard-rules.pro`，保留自家类、Media3、ZXing 与反射所需属性。
+  - 新增 **18 个单元测试**（`app/src/test/`）：M3uParser（m3u/TXT/脏数据）、Channel 与 ChannelCatalog（归一化、CCTV-4 地区拆分、目录去重）、Lunar（固定日期对表 + 两年逐日不空）、Weather（WMO 码映射、问候语、日期行）。CI 在编译前跑 `./gradlew testReleaseUnitTest`，失败会传测试报告。
+  - 测试顺带修掉一个真 bug：未知天气代码（如 999）原先会命中 `code >= 95` 被判成「雷雨」，现在限定 95–99。
 
 - **2.3.0 (versionCode 29)**：把「频道一堆点不开」当成 bug 修了。
   - 抓取 10 个公开 GitHub 直播源共 **6316 条**候选地址，逐条 HTTP 探测（跟随跳转、识别 m3u8/TS/FLV），得到 **952 条**可连接地址；按标准频道归并后生成 `assets/default_channels.m3u`，每台最多 3 条，**央视 20/20、卫视 36/36 全覆盖**，另有 40 个热门补充台。

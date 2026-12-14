@@ -202,7 +202,7 @@ public final class Weather {
         if (code >= 71 && code <= 77) return "雪";
         if (code >= 80 && code <= 82) return "阵雨";
         if (code == 85 || code == 86) return "阵雪";
-        if (code >= 95) return "雷雨";
+        if (code >= 95 && code <= 99) return "雷雨";
         return "多云";
     }
 

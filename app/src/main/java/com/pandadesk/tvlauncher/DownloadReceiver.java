@@ -25,16 +25,17 @@ public class DownloadReceiver extends BroadcastReceiver {
         String path = Config.downloadPath(id);
         if (path == null || path.isEmpty()) return;
         String title = Config.downloadTitle(id);
+        boolean verify = Config.isUpdateDownload(id);
         File file = new File(path);
         if (!file.exists()) {
             Config.removeDownload(id);
             return;
         }
         Config.removeDownload(id);
-        notifyInstall(context, file, title);
+        notifyInstall(context, file, title, verify);
     }
 
-    private void notifyInstall(Context context, File file, String title) {
+    private void notifyInstall(Context context, File file, String title, boolean verify) {
         try {
             NotificationManager nm = (NotificationManager)
                     context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -48,6 +49,7 @@ public class DownloadReceiver extends BroadcastReceiver {
             Intent i = new Intent(context, InstallProxyActivity.class)
                     .putExtra(InstallProxyActivity.EXTRA_PATH, file.getAbsolutePath())
                     .putExtra(InstallProxyActivity.EXTRA_TITLE, title)
+                    .putExtra(InstallProxyActivity.EXTRA_VERIFY, verify)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             PendingIntent pi = PendingIntent.getActivity(context, (int) (System.currentTimeMillis() % 10000),
                     i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -57,7 +59,7 @@ public class DownloadReceiver extends BroadcastReceiver {
                     : new Notification.Builder(context);
             b.setSmallIcon(R.drawable.ic_store)
                     .setContentTitle("下载完成 · " + title)
-                    .setContentText("点击安装")
+                    .setContentText(verify ? "点击安装（将校验签名）" : "点击安装")
                     .setAutoCancel(true)
                     .setContentIntent(pi);
             nm.notify((int) (System.currentTimeMillis() % 10000), b.build());

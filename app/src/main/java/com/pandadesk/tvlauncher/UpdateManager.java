@@ -79,14 +79,17 @@ public final class UpdateManager {
         }
         final String finalApk = apkUrl;
         final String finalName = remoteName;
+        final boolean insecure = !apkUrl.toLowerCase(java.util.Locale.ROOT).startsWith("https://");
         new AlertDialog.Builder(activity)
                 .setTitle("发现新版本 v" + remoteName)
-                .setMessage(changelog.isEmpty() ? "有新版本可用，是否立即下载？" : changelog)
+                .setMessage((changelog.isEmpty() ? "有新版本可用，是否立即下载？" : changelog)
+                        + (insecure ? "\n\n注意：更新地址不是 HTTPS，传输过程可能被篡改（安装前仍会校验签名）。" : ""))
                 .setPositiveButton("立即下载", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        Downloader.enqueue(activity, finalApk,
+                        long id = Downloader.enqueue(activity, finalApk,
                                 Downloader.safeFileName("PandaTVLauncher-" + finalName), "熊猫TV桌面");
+                        if (id > 0) Config.markUpdateDownload(id);
                         android.widget.Toast.makeText(activity,
                                 "已开始下载，完成后在通知栏点击安装", android.widget.Toast.LENGTH_LONG).show();
                     }
