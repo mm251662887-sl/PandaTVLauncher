@@ -108,6 +108,7 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
         float wDp = getResources().getDisplayMetrics().widthPixels
                 / getResources().getDisplayMetrics().density;
         if (wDp < 600f && tvDate != null) tvDate.setVisibility(View.GONE);
+        layoutTiles();
 
         rvApps.setLayoutManager(new GridLayoutManager(this, adaptiveCols()));
         rvApps.setHasFixedSize(true);
@@ -208,6 +209,7 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
         float wDp = getResources().getDisplayMetrics().widthPixels
                 / getResources().getDisplayMetrics().density;
         if (wDp < 600f && tvDate != null) tvDate.setVisibility(View.GONE);
+        layoutTiles();
         resetIdle();
         rvApps.post(new Runnable() {
             @Override
@@ -232,6 +234,37 @@ public class LauncherActivity extends BaseActivity implements AppAdapter.Callbac
     private void applyWallpaper() {
         if (ivWallpaper == null) return;
         WallpaperHelper.applyTo(this, ivWallpaper, vScrim);
+    }
+
+    /**
+     * 功能入口磁贴排布：
+     * · 竖屏/窄屏（<600dp）4 列 → 7 个入口排成 4+3 两行，不再被压成一条细缝；
+     * · 电视横屏 7 列 → 仍然是一排 7 个。
+     * 列宽用 GridLayout 的权重均分，间距统一由这里给，避免 XML 里各写一套。
+     */
+    private void layoutTiles() {
+        android.widget.GridLayout grid = findViewById(R.id.tile_grid);
+        if (grid == null) return;
+        float wDp = getResources().getDisplayMetrics().widthPixels
+                / getResources().getDisplayMetrics().density;
+        int cols = wDp < 600f ? 4 : 7;
+        grid.setColumnCount(cols);
+
+        int[] ids = {R.id.tile_live, R.id.tile_media, R.id.tile_store,
+                R.id.tile_history, R.id.tile_source, R.id.tile_settings, R.id.tile_transfer};
+        int gap = UiUtil.dp(this, 4);
+        int h = getResources().getDimensionPixelSize(R.dimen.tile_h);
+        for (int id : ids) {
+            View v = findViewById(id);
+            if (v == null) continue;
+            android.widget.GridLayout.LayoutParams lp = new android.widget.GridLayout.LayoutParams(
+                    android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED, 1f),
+                    android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED, 1f));
+            lp.width = 0;
+            lp.height = h;
+            lp.setMargins(gap, gap, gap, gap);
+            v.setLayoutParams(lp);
+        }
     }
 
     /** 按设置里的百分比，调低桌面卡片与入口卡片的底色不透明度，让壁纸透出来 */

@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
-  "versionName": "2.4.0",
+  "versionCode": 31,
+  "versionName": "2.4.1",
   "apkUrl": "https://github.com/mm251662887-sl/PandaTVLauncher/releases/latest/download/PandaTVLauncher-latest.apk",
-  "changelog": "v2.4.0: 互传配对码鉴权、更新包签名校验、开启R8(6.27MB->3.3MB)、补18个单元测试"
+  "changelog": "v2.4.1 竖屏功能栏改成两行网格（4+3），不再被压成细缝；横屏仍是 7 个一排"
 }

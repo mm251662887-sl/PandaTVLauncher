@@ -5,10 +5,10 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/mm251662887-sl/PandaTVLauncher?style=social)](https://github.com/mm251662887-sl/PandaTVLauncher/stargazers)
 ![Platform](https://img.shields.io/badge/Android-5.0%2B-brightgreen)
-![Version](https://img.shields.io/badge/version-2.4.0-orange)
+![Version](https://img.shields.io/badge/version-2.4.1-orange)
 
 - 包名：`com.pandadesk.tvlauncher`
-- 当前版本：`2.4.0 (versionCode 30)`
+- 当前版本：`2.4.1 (versionCode 31)`
 - 最低系统：Android 5.0（API 21），目标 Android 14（API 34）
 - 技术栈：Java + AndroidX + Media3(ExoPlayer)
 - 第三方依赖：仅 AndroidX（appcompat / recyclerview / core）、Media3（exoplayer / exoplayer-hls / ui）
@@ -87,6 +87,10 @@ app/src/main/res/layout/      界面布局
 ---
 
 ## 一之一、版本更新记录
+
+- **2.4.1 (versionCode 31)**：修竖屏功能栏挤成一条缝。
+  - 7 个入口磁贴原先用 `LinearLayout` 均分一行，手机竖屏（<600dp）每个只剩 50 多 dp，标题被截成「电视…」「文件…」。
+  - 改为 `GridLayout`，代码按屏宽决定列数：**竖屏 4 列 → 4+3 两行**，横屏/电视 7 列一排；列宽权重均分、间距统一在 `layoutTiles()` 里给，旋屏后 `onResume` 自动重排。
 
 - **2.4.0 (versionCode 30)**：安全与工程化。
   - 文件互传加**配对码**：服务启动随机生成 6 位码，写进二维码 URL（`/?k=XXXXXX`），所有接口（列表/上传/下载/删除）都要校验；没带码直接 401 拦掉，页面也不再吐文件列表。电视端把配对码单独显示出来，手动输地址也用得上。

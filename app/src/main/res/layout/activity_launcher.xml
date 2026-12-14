@@ -155,18 +155,19 @@
         </LinearLayout>
 
         <!-- 功能入口 -->
-        <LinearLayout
+        <android.widget.GridLayout
+            android:id="@+id/tile_grid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/section_gap"
-            android:orientation="horizontal">
+            android:alignmentMode="alignMargins"
+            android:columnCount="7"
+            android:useDefaultMargins="false">
 
             <FrameLayout
                 android:id="@+id/tile_live"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_marginEnd="@dimen/tile_gap"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -204,8 +205,6 @@
                 android:id="@+id/tile_media"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_marginEnd="@dimen/tile_gap"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -243,8 +242,6 @@
                 android:id="@+id/tile_store"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_marginEnd="@dimen/tile_gap"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -282,8 +279,6 @@
                 android:id="@+id/tile_history"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_marginEnd="@dimen/tile_gap"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -321,8 +316,6 @@
                 android:id="@+id/tile_source"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_marginEnd="@dimen/tile_gap"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -360,7 +353,6 @@
                 android:id="@+id/tile_settings"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -398,7 +390,6 @@
                 android:id="@+id/tile_transfer"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/tile_h"
-                android:layout_weight="1"
                 android:background="@drawable/bg_card"
                 android:clickable="true"
                 android:focusable="true"
@@ -432,7 +423,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </FrameLayout>
-        </LinearLayout>
+        </android.widget.GridLayout>
 
         <!-- 应用区标题 -->
         <LinearLayout
